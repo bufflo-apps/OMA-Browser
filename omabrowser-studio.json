@@ -1,0 +1,46 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "",
+      "features": [
+        "Common progress status card with completion and error notices (2026-12-23 spec)"
+      ],
+      "github": "",
+      "id": "bufflobrowser",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v20",
+      "links": [],
+      "memo": "",
+      "name": "OMA-Browser",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "Common progress status (Electron/Chromium): the shell download toast now shows the current file, % + bar and received/total while downloading (indeterminate + count when the total is unknown), a completion notice with close button, and a failure notice that stays until closed. The downloads button shows active count + %, each downloads-list row has a bar, and bookmark import/export/dedup, bookmark-all, session save, suspend-others and open-folder-bookmarks show progress/completion/error in the settings window. Tabs, Shield, sessions and settings unchanged.",
+          "status": "최신",
+          "version": "v17"
+        },
+        {
+          "version": "v18",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Browser (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v19",
+          "date": "2026-12-24",
+          "note": "Electron .deb build fix: build-deb.sh (electron-builder --linux deb + ~/.local install), dist:deb script, deb artifact name. Studio batch main build now handles Electron apps. No browser feature change."
+        },
+        {
+          "version": "v20",
+          "date": "2026-12-24",
+          "note": "deb build fix: package.json homepage + author email + linux maintainer (electron-builder deb requires maintainer, v19 failed at deb packaging). build-deb.sh reuses node_modules, prefer-offline cache, clear failure reason. No browser feature change."
+        }
+      ],
+      "zip_prefix": "omabrowser"
+    }
+  ]
+}

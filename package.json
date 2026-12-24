@@ -1,0 +1,52 @@
+{
+  "author": {
+    "name": "Bufflo",
+    "email": "bufflo@localhost"
+  },
+  "build": {
+    "appId": "com.bufflo.bufflobrowser",
+    "appImage": {
+      "artifactName": "OMA-Browser-${version}.AppImage"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "icons/**",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Network",
+      "description": "OMA-Browser v20: Chromium (Electron) engine, downloads to the real Downloads folder with list/progress, address autocomplete from history/bookmarks, Chromium version display and download settings, network-level Shield, OneTab, sessions, pinned/suspended tabs, private windows.",
+      "icon": "icons/512x512.png",
+      "synopsis": "Chromium browser with tabs, OneTab, sessions and Shield",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "syncDesktopName": true,
+      "maintainer": "Bufflo <bufflo@localhost>"
+    },
+    "productName": "OMA-Browser",
+    "deb": {
+      "artifactName": "OMA-Browser-${version}_amd64.deb"
+    }
+  },
+  "description": "OMA-Browser - Chromium (Electron) browser with tabs, OneTab, sessions, Shield and downloads",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "bufflobrowser",
+  "scripts": {
+    "dist": "electron-builder --linux AppImage deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "start": "electron .",
+    "dist:deb": "electron-builder --linux deb"
+  },
+  "version": "0.20.0",
+  "desktopName": "bufflobrowser.desktop",
+  "homepage": "https://github.com/bufflo-apps/OMA-Browser"
+}
