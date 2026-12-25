@@ -1,0 +1,52 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "",
+      "features": [
+        "Common progress status card with completion and error notices (2026-12-23 spec)"
+      ],
+      "github": "",
+      "id": "bufflobrowser",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v21",
+      "links": [],
+      "memo": "",
+      "name": "OMA-Browser",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "Common progress status (Electron/Chromium): the shell download toast now shows the current file, % + bar and received/total while downloading (indeterminate + count when the total is unknown), a completion notice with close button, and a failure notice that stays until closed. The downloads button shows active count + %, each downloads-list row has a bar, and bookmark import/export/dedup, bookmark-all, session save, suspend-others and open-folder-bookmarks show progress/completion/error in the settings window. Tabs, Shield, sessions and settings unchanged.",
+          "status": "최신",
+          "version": "v17"
+        },
+        {
+          "version": "v18",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Browser (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v19",
+          "date": "2026-12-24",
+          "note": "Electron .deb build fix: build-deb.sh (electron-builder --linux deb + ~/.local install), dist:deb script, deb artifact name. Studio batch main build now handles Electron apps. No browser feature change."
+        },
+        {
+          "version": "v20",
+          "date": "2026-12-24",
+          "note": "deb build fix: package.json homepage + author email + linux maintainer (electron-builder deb requires maintainer, v19 failed at deb packaging). build-deb.sh reuses node_modules, prefer-offline cache, clear failure reason. No browser feature change."
+        },
+        {
+          "version": "v21",
+          "date": "2026-12-25",
+          "note": "Electron 35->45 latest engine. 2GB memory budget: renderer heap/process/cache caps, memory display, auto-suspend oldest background tabs over ~1.8GB, max live tabs default 8. Crash recovery per tab, closed-tab restore (Ctrl+Shift+T), mute/audible, per-site zoom remembered, screenshot PNG/PDF/print/PiP/fullscreen/translate/view-source/DevTools, download pause/resume/cancel, site permission prompts remembered, certificate-error prompt, unpacked extension folder loading. Stale bottom version 0.17 fixed to 0.21.0."
+        }
+      ],
+      "zip_prefix": "omabrowser",
+      "app_no": 2
+    }
+  ]
+}
