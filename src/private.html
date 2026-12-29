@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OMA-Browser Private</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font:13px system-ui;background:#221a2e;color:#ece7f2;display:flex;align-items:center;gap:5px;padding:4px 8px}
+button{background:transparent;color:#c9bdd8;border:none;border-radius:50%;width:32px;height:32px;padding:7px;cursor:pointer;white-space:nowrap;font:inherit}
+button:hover{background:rgba(255,255,255,.12);color:#fff}
+button svg{width:100%;height:100%;display:block}
+#shield{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#c9a7eb;background:rgba(160,110,220,.16);border-radius:999px;padding:4px 10px 4px 7px}
+#shield svg{width:15px;height:15px}
+#addr{flex:1;min-width:0;background:rgba(0,0,0,.35);color:#ece7f2;border:1px solid transparent;border-radius:999px;padding:6px 14px;font:inherit;outline:none}
+#addr:focus{box-shadow:0 0 0 2px #a06edc}
+#shield{white-space:nowrap;opacity:.9}.ver{font-size:10px;opacity:.55;white-space:nowrap}
+</style>
+</head>
+<body>
+<button id="back" title="Back (Alt+Left)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="forward" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="reload" title="Reload (Ctrl+R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></button>
+<span style="font-weight:600;white-space:nowrap">Private</span>
+<input id="addr" placeholder="Search or type an address, then Enter">
+<span id="shield" title="Shield blocked count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg><span id="shieldCount">0</span></span>
+<button id="copy" title="Copy title + URL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5L12 15.4l-4.5 2.4.9-5L4.8 9.3l5-.7z"/></svg></button>
+<button id="find" title="Find in page (Ctrl+F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+<button id="zoomOut" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5"/></svg></button>
+<button id="zoomIn" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5M11 8.5v5"/></svg></button>
+<button id="dark" title="Dark mode for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+<button id="reader" title="Reader view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></button>
+<span class="ver">omabrowser-v34 · v0.34.0</span>
+<script src="private.js"></script>
+</body>
+</html>

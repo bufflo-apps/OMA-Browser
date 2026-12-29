@@ -1,0 +1,118 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "",
+      "features": [
+        "Common progress status card with completion and error notices (2026-12-23 spec)"
+      ],
+      "github": "",
+      "id": "bufflobrowser",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v34",
+      "links": [],
+      "memo": "",
+      "name": "OMA-Browser",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "Common progress status (Electron/Chromium): the shell download toast now shows the current file, % + bar and received/total while downloading (indeterminate + count when the total is unknown), a completion notice with close button, and a failure notice that stays until closed. The downloads button shows active count + %, each downloads-list row has a bar, and bookmark import/export/dedup, bookmark-all, session save, suspend-others and open-folder-bookmarks show progress/completion/error in the settings window. Tabs, Shield, sessions and settings unchanged.",
+          "version": "v17"
+        },
+        {
+          "version": "v18",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Browser (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v19",
+          "date": "2026-12-24",
+          "note": "Electron .deb build fix: build-deb.sh (electron-builder --linux deb + ~/.local install), dist:deb script, deb artifact name. Studio batch main build now handles Electron apps. No browser feature change."
+        },
+        {
+          "version": "v20",
+          "date": "2026-12-24",
+          "note": "deb build fix: package.json homepage + author email + linux maintainer (electron-builder deb requires maintainer, v19 failed at deb packaging). build-deb.sh reuses node_modules, prefer-offline cache, clear failure reason. No browser feature change."
+        },
+        {
+          "version": "v21",
+          "date": "2026-12-25",
+          "note": "Electron 35->45 latest engine. 2GB memory budget: renderer heap/process/cache caps, memory display, auto-suspend oldest background tabs over ~1.8GB, max live tabs default 8. Crash recovery per tab, closed-tab restore (Ctrl+Shift+T), mute/audible, per-site zoom remembered, screenshot PNG/PDF/print/PiP/fullscreen/translate/view-source/DevTools, download pause/resume/cancel, site permission prompts remembered, certificate-error prompt, unpacked extension folder loading. Stale bottom version 0.17 fixed to 0.21.0."
+        },
+        {
+          "version": "v22",
+          "date": "2026-12-27",
+          "note": "uBlock-style filter engine built in (EasyList+EasyPrivacy+uBlock lists), redesign, memory budget 2GB->1.5GB."
+        },
+        {
+          "version": "v23",
+          "date": "2026-12-27",
+          "note": "Clean line icons; staged memory guard (suspend background tabs instead of crashing)."
+        },
+        {
+          "version": "v24",
+          "date": "2026-12-27",
+          "note": "Crash log file, AppImage --no-sandbox, MemAvailable memory guard fix."
+        },
+        {
+          "version": "v25",
+          "date": "2026-12-27",
+          "note": "deb contains /usr/bin/oma-browser and /usr/bin/bufflobrowser launchers."
+        },
+        {
+          "version": "v26",
+          "date": "2026-12-27",
+          "note": "Old-version screen fix: all version metadata (studio latest, sw-register, package-lock) updated to v26, VERSION read from package.json only, build scripts clean dist and fail on version mismatch, zip file times refreshed so rsync into a fixed build folder cannot keep stale files. Build v26 only."
+        },
+        {
+          "version": "v27",
+          "date": "2026-12-27",
+          "note": "Old screen after build, fixed for real: a still-running old copy held the single-instance lock, so the new binary exited instantly and focused the old window (v21 UI, 2048MB). Now a launch that finds a stale lock holder (different install path, older recorded version, or process older than the installed files) terminates it and takes over; same-install relaunch still focuses. deb post-install rewrites per-user desktop entries that point at the old AppImage install and moves that AppImage aside; AppImage and deb installs now share ~/.local/opt/OMA-Browser. Build v27 only."
+        },
+        {
+          "version": "v28",
+          "date": "2026-12-27",
+          "note": "Buffalo logo removed, new orbit logo and app icons regenerated. (Palette replacement reverted in v29.)"
+        },
+        {
+          "version": "v29",
+          "date": "2026-12-27",
+          "note": "Original themes restored (Cafe Caramel/Dark Green/Light) plus 20 new themes (Midnight, Forest, Lavender, Graphite, Sunset, Latte, Solar, Honey, Dawn, Mint, Ocean, Cherry, Grape, Mocha, Sky, Rose, Olive, Coral, Indigo, Mono; 23 total); buffalo logo stays removed; visible theme selector at top-right of tab bar. Build v29 only. Left bookmark sidebar added: bookmark list with search/open/delete, drag right edge to resize (160-480px), toggle from toolbar button or sidebar close button, state persisted."
+        },
+        {
+          "version": "v30",
+          "date": "2026-12-27",
+          "note": "Old screen after build fix: install scripts terminate any running old copy, rewrite every desktop/autostart entry that points at an old copy, move old AppImages aside, verify installed app.asar version; app uses a fixed userData dir, kills older main processes left under legacy profile dirs, takeover waits for the old process to die (SIGKILL escalation), AppImage replacement detected by file mtime. Themes/sidebar unchanged from v29."
+        },
+        {
+          "version": "v31",
+          "date": "2026-12-28",
+          "note": "Rewritten simple and sturdy: one window, one shell page, webview tabs. Removed memory guard, stale-instance takeover, multi-view layout. Executable renamed bufflobrowser -> oma-browser with fresh profile so old copies cannot shadow it. Themes 23 and left bookmark sidebar (resize/toggle) kept; shield, history, downloads, private window kept. Build v31 only."
+        },
+        {
+          "version": "v32",
+          "date": "2026-12-28",
+          "note": "Launch failure fix: build tool copies only the usr/bin launcher script to ~/.local/opt/bufflobrowser and runs it without dpkg-installing, so exec /opt/OMA-Browser/oma-browser died not found (127). Launcher now searches sibling/opt/per-user/build-tree locations preferring a version-matching app.asar, self-heals by extracting the build-tree .deb into ~/.local/opt/OMA-Browser, kills stale copies from other paths, adds --no-sandbox when chrome-sandbox is not setuid. build-deb.sh --install also populates ~/.local/opt/bufflobrowser with the real binary. Themes 23 and left bookmark sidebar kept. Build v32 only."
+        },
+        {
+          "version": "v33",
+          "date": "2026-12-28",
+          "note": "Top toolbar icons replaced with clean thin line SVG icons (bookmark sidebar, back/forward, reload, home, star, shield, history, download, private, menu, new tab, tab close, find bar). Nothing else changed. Build v33 only."
+        },
+        {
+          "version": "v34",
+          "date": "2026-12-28",
+          "status": "최신",
+          "note": "Full menu restored: v31 simple rewrite had dropped the menu/uBlock shield UI/OneTab/sessions/settings; v34 is the full v30 feature set (uBlock-style filter 99,498 domains, cosmetic hiding + element picker, OneTab, sessions, bookmark dropdown+sidebar, pin/suspend/reader/dark, downloads pause/resume, private, history, settings, 23 themes top-right) with the original v23 clean line icons, plus visible History/Private/Shield iconbar buttons and shield panel, v32 self-healing launcher and oma-browser executable kept, v31-v33 bookmarks/history/theme migrated once. Build v34 only."
+        }
+      ],
+      "zip_prefix": "omabrowser",
+      "app_no": 2,
+      "note": "v34 (0.34.0) 메뉴·uBlock 실드·OneTab·세션·설정 전부 복원, 처음 깔끔한 선 아이콘, 기록·개인창·실드 버튼 상단 표시. 테마 23개·왼쪽 북마크 창 유지. v33 이하 빌드 금지."
+    }
+  ]
+}

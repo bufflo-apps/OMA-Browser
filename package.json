@@ -1,0 +1,62 @@
+{
+  "author": {
+    "name": "Bufflo",
+    "email": "bufflo@localhost"
+  },
+  "build": {
+    "appId": "com.oma.browser",
+    "appImage": {
+      "artifactName": "OMA-Browser-${version}.AppImage",
+      "executableArgs": [
+        "--no-sandbox"
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "icons/**",
+      "package.json",
+      "filters.js",
+      "filters.json.gz"
+    ],
+    "linux": {
+      "category": "Network",
+      "description": "OMA-Browser v34: full v30 feature set restored after v31 rewrite dropped menus (uBlock Origin-style filter 99,498 domains, cosmetic hiding + element picker, OneTab, sessions, bookmark sidebar, 23 themes, downloads pause/resume, private windows, staged 1.5GB memory guard), original v23 clean line icons, v32 self-healing launcher.",
+      "icon": "icons/512x512.png",
+      "synopsis": "Chromium browser with tabs, OneTab, sessions and Shield",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "syncDesktopName": true,
+      "maintainer": "Bufflo <bufflo@localhost>"
+    },
+    "productName": "OMA-Browser",
+    "deb": {
+      "artifactName": "OMA-Browser-${version}_amd64.deb",
+      "fpm": [
+        "build/oma-browser=/usr/bin/oma-browser",
+        "build/bufflobrowser=/usr/bin/bufflobrowser"
+      ],
+      "afterInstall": "build/after-install.sh"
+    }
+  },
+  "description": "OMA-Browser v34 - full menu restored (uBlock-style shield, OneTab, sessions, settings), original clean line icons",
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "oma-browser",
+  "scripts": {
+    "dist": "electron-builder --linux AppImage deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "start": "electron .",
+    "dist:deb": "electron-builder --linux deb"
+  },
+  "version": "0.34.0",
+  "desktopName": "oma-browser.desktop",
+  "homepage": "https://github.com/bufflo-apps/OMA-Browser"
+}
