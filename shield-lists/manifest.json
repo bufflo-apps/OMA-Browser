@@ -1,0 +1,162 @@
+{
+  "generatedAt": 1798705439483,
+  "lists": {
+    "easylist": {
+      "title": "EasyList",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "fetchedAt": 1798705439562,
+      "expiresMs": 345600000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "c1012117e6262293c189c7df1bedbb7421e2d916dc9511d3f21c7c03bcf0ab8a",
+      "bytes": 309590
+    },
+    "easyprivacy": {
+      "title": "EasyPrivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "fetchedAt": 1798705439582,
+      "expiresMs": 345600000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "1b099c95b00fc63b9488d5857a4dfb65409d344fe5ec504ad1adb078471c3b4d",
+      "bytes": 76915
+    },
+    "peter-lowe": {
+      "title": "Peter Lowe's Ad and tracking server list",
+      "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext",
+      "fetchedAt": 1798705439623,
+      "expiresMs": 3600000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "1d617ded51d56740ea36ae8f7753f11bedf5caf7ff2ba5c4acaa945fb58d8e03",
+      "bytes": 70789
+    },
+    "ubo-badware": {
+      "title": "uBlock filters – Badware risks",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt",
+      "fetchedAt": 1798705439654,
+      "expiresMs": 432000000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "92d4efb09310b1d13346f0a2f662ad70ec55cb4be66dbe6e657b07abd022053e",
+      "bytes": 270849
+    },
+    "ubo-filters-2020": {
+      "title": "uBlock filters (2020)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2020.txt",
+      "fetchedAt": 1798705439666,
+      "expiresMs": null,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "c641b8db2e013b4756aaf864e3e082ab89086bc7e09b4f44dc8004c0f1e7f9da",
+      "bytes": 130313
+    },
+    "ubo-filters-2021": {
+      "title": "uBlock filters (2021)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2021.txt",
+      "fetchedAt": 1798705439680,
+      "expiresMs": null,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "606663269f2f09cad2b4f065284384666b1da200d545460130b868184c9d4da1",
+      "bytes": 159691
+    },
+    "ubo-filters-2022": {
+      "title": "uBlock filters (2022)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2022.txt",
+      "fetchedAt": 1798705439719,
+      "expiresMs": null,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "8844320322df8aca0789e39e73e6c6c6fa509217208e3e48e0a3d7d0aceffdef",
+      "bytes": 151804
+    },
+    "ubo-filters-2023": {
+      "title": "uBlock filters (2023)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2023.txt",
+      "fetchedAt": 1798705439739,
+      "expiresMs": null,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "a31b18e8db4afe0d2dd69d5a7499c13fb99a13a91fccd51ca11a3a02e4639a7e",
+      "bytes": 215213
+    },
+    "ubo-filters-2024": {
+      "title": "uBlock filters (2024)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2024.txt",
+      "fetchedAt": 1798705439758,
+      "expiresMs": null,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "428b109c3f4b6271de1aa533d81e1d26305534535520bae9fa753a44d853a394",
+      "bytes": 230296
+    },
+    "ubo-filters-2025": {
+      "title": "uBlock filters (2025)",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2025.txt",
+      "fetchedAt": 1798705439773,
+      "expiresMs": null,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "5d02d4f006142ef44bf051de457499eb807a63e51b1789cd9df3aed8dd2dee2e",
+      "bytes": 170918
+    },
+    "ubo-filters": {
+      "title": "uBlock filters",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+      "fetchedAt": 1798705439858,
+      "expiresMs": 432000000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "1b978b4e4e5ab64042957560aef6b250d6582aa3016ca2c4add553f24a78dd38",
+      "bytes": 454904
+    },
+    "ubo-quick-fixes": {
+      "title": "uBlock filters – Quick fixes",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/quick-fixes.txt",
+      "fetchedAt": 1798705439876,
+      "expiresMs": 28800000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "a43a8adcbf97b217cab80b80c05603e706da6752fcf920ef78abedbac39fe888",
+      "bytes": 96683
+    },
+    "ubo-resource-abuse": {
+      "title": "uBlock filters – Resource abuse",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/resource-abuse.txt",
+      "fetchedAt": 1798705439886,
+      "expiresMs": 604800000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "1eb1cad657f4dea835f2ccbfaefeaf780b3b3bd218c271e12435fed3fe1a7d64",
+      "bytes": 9256
+    },
+    "ubo-unbreak": {
+      "title": "uBlock filters – Unbreak",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/unbreak.txt",
+      "fetchedAt": 1798705439918,
+      "expiresMs": 432000000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "93e9c8b3d76f4b4ced68c62159464e00a9088ba1689f8932c0b09f9da5f76e75",
+      "bytes": 282737
+    },
+    "ubo-privacy": {
+      "title": "uBlock filters – Privacy",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+      "fetchedAt": 1798705439960,
+      "expiresMs": 604800000,
+      "etag": null,
+      "lastModified": null,
+      "sha256": "2122ca8973ea8fc53008ff0a2055a7fe01d477dedd328ea3fa7e73d15d03066c",
+      "bytes": 186736
+    }
+  },
+  "resources": {
+    "fetchedAt": 1798705439977,
+    "etag": null,
+    "lastModified": null,
+    "sha256": "5ce0ce483f0e5514308ccb0240960a9dd7bfeab417debeef96960dce2c95f690",
+    "bytes": 183850
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "author": {
+    "name": "Bufflo",
+    "email": "bufflo@localhost"
+  },
+  "build": {
+    "appId": "com.oma.browser",
+    "appImage": {
+      "artifactName": "OMA-Browser-${version}.AppImage",
+      "executableArgs": [
+        "--no-sandbox"
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "shield.js",
+      "shield-lists/**",
+      "src/**",
+      "icons/**",
+      "package.json",
+      "THIRD-PARTY-LICENSES.md"
+    ],
+    "linux": {
+      "category": "Network",
+      "description": "OMA-Browser v37: grouped menu panel (4 groups, right-anchored), all 28 menu items/shortcuts kept; v36 Ghostery adblocker engine (@ghostery/adblocker-electron, MPL-2.0) embedded as Shield with EasyList/EasyPrivacy/uBlock filter lists auto-updated on each list expiry, offline snapshot + serialized cache, lazy engine load; v35 memory minimization and staged 1.5GB guard kept.",
+      "icon": "icons/512x512.png",
+      "synopsis": "Chromium browser with tabs, OneTab, sessions and Shield",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "syncDesktopName": true,
+      "maintainer": "Bufflo <bufflo@localhost>"
+    },
+    "productName": "OMA-Browser",
+    "deb": {
+      "artifactName": "OMA-Browser-${version}_amd64.deb",
+      "fpm": [
+        "build/oma-browser=/usr/bin/oma-browser",
+        "build/bufflobrowser=/usr/bin/bufflobrowser"
+      ],
+      "afterInstall": "build/after-install.sh"
+    },
+    "asarUnpack": [
+      "node_modules/@ghostery/**"
+    ]
+  },
+  "description": "OMA-Browser v37 - grouped menu panel, Ghostery adblocker engine shield with auto-updating filter lists, v35 memory minimization kept",
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "oma-browser",
+  "scripts": {
+    "dist": "electron-builder --linux AppImage deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "start": "electron .",
+    "dist:deb": "electron-builder --linux deb"
+  },
+  "version": "0.37.0",
+  "desktopName": "oma-browser.desktop",
+  "homepage": "https://github.com/bufflo-apps/OMA-Browser",
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.7"
+  }
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Tab</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3e6d3;--panel:#efe3cd;--panel2:#fffdf7;--fg:#3d2f1e;--border:#cbb489;--btn:#fffaf0;--btnHover:#f7ead2;--accent:#b7793c;--onAccent:#ffffff}
+body.dark{--bg:#0d1a11;--panel:#14251a;--panel2:#12241a;--fg:#e8f5e9;--border:#35543f;--btn:#1f3a28;--btnHover:#2a4d36;--accent:#2e7d4f;--onAccent:#eafff1}
+body.light{--bg:#ffffff;--panel:#f0f0f0;--panel2:#ffffff;--fg:#1a1a1a;--border:#cccccc;--btn:#f4f4f4;--btnHover:#e4e4e4;--accent:#0a6b2d;--onAccent:#ffffff}
+/* v29 extra themes */
+body.midnight{--bg:#0f1626;--panel:#16203a;--panel2:#1c2a4a;--fg:#e6edf7;--border:#2c3d63;--btn:#1c2a4a;--btnHover:#16203a;--accent:#7aa2f7;--onAccent:#0f1626}
+body.forest{--bg:#12211a;--panel:#1a2f24;--panel2:#223a2c;--fg:#e3f0e6;--border:#33523f;--btn:#223a2c;--btnHover:#1a2f24;--accent:#8fbf6f;--onAccent:#12211a}
+body.lavender{--bg:#1e1e2e;--panel:#2a2a40;--panel2:#353552;--fg:#e8e6f5;--border:#45456a;--btn:#353552;--btnHover:#2a2a40;--accent:#c4a7e7;--onAccent:#1e1e2e}
+body.graphite{--bg:#1a1d21;--panel:#24282e;--panel2:#2e333a;--fg:#eceff3;--border:#3d444e;--btn:#2e333a;--btnHover:#24282e;--accent:#88c0d0;--onAccent:#14181c}
+body.sunset{--bg:#2a1c16;--panel:#3a261c;--panel2:#483022;--fg:#f7e8dc;--border:#5f4030;--btn:#483022;--btnHover:#3a261c;--accent:#fe8019;--onAccent:#2a1c16}
+body.latte{--bg:#eff1f5;--panel:#e2e6ef;--panel2:#ffffff;--fg:#4c4f69;--border:#ccd0da;--btn:#ffffff;--btnHover:#e2e6ef;--accent:#1e66f5;--onAccent:#ffffff}
+body.solar{--bg:#fdf6e3;--panel:#f3e9c8;--panel2:#fffdf2;--fg:#586e75;--border:#e3d5a8;--btn:#fffdf2;--btnHover:#f3e9c8;--accent:#268bd2;--onAccent:#ffffff}
+body.honey{--bg:#fbf1c7;--panel:#f2e2a8;--panel2:#fffbe8;--fg:#3c3836;--border:#e0cd8a;--btn:#fffbe8;--btnHover:#f2e2a8;--accent:#af3a03;--onAccent:#ffffff}
+body.dawn{--bg:#faf4ed;--panel:#f2e6dc;--panel2:#fffdfa;--fg:#575279;--border:#e6d5c3;--btn:#fffdfa;--btnHover:#f2e6dc;--accent:#b4637a;--onAccent:#ffffff}
+body.mint{--bg:#eef8f1;--panel:#d9efe0;--panel2:#ffffff;--fg:#234434;--border:#b9dec6;--btn:#ffffff;--btnHover:#d9efe0;--accent:#35a77c;--onAccent:#ffffff}
+body.ocean{--bg:#e8f4fb;--panel:#cfe9f7;--panel2:#ffffff;--fg:#123a52;--border:#a9d2ea;--btn:#ffffff;--btnHover:#cfe9f7;--accent:#0277bd;--onAccent:#ffffff}
+body.cherry{--bg:#fdf0f2;--panel:#f9dce2;--panel2:#ffffff;--fg:#571f2b;--border:#efb9c4;--btn:#ffffff;--btnHover:#f9dce2;--accent:#c21847;--onAccent:#ffffff}
+body.grape{--bg:#f3eefb;--panel:#e4d9f7;--panel2:#ffffff;--fg:#37245c;--border:#c9b6ec;--btn:#ffffff;--btnHover:#e4d9f7;--accent:#7b1fa2;--onAccent:#ffffff}
+body.mocha{--bg:#f4ece5;--panel:#e8d9cb;--panel2:#fffaf4;--fg:#43302a;--border:#d8c0ab;--btn:#fffaf4;--btnHover:#e8d9cb;--accent:#795548;--onAccent:#ffffff}
+body.sky{--bg:#eef7ff;--panel:#d8ecff;--panel2:#ffffff;--fg:#1c3d5a;--border:#b3d7f5;--btn:#ffffff;--btnHover:#d8ecff;--accent:#0288d1;--onAccent:#ffffff}
+body.rose{--bg:#fdf2f5;--panel:#f9e0e8;--panel2:#ffffff;--fg:#5c2438;--border:#f0bfd0;--btn:#ffffff;--btnHover:#f9e0e8;--accent:#d81b60;--onAccent:#ffffff}
+body.olive{--bg:#f4f6e8;--panel:#e6ebc9;--panel2:#fffff4;--fg:#3c421f;--border:#ccd6a0;--btn:#fffff4;--btnHover:#e6ebc9;--accent:#827717;--onAccent:#ffffff}
+body.coral{--bg:#fff3ee;--panel:#ffe0d2;--panel2:#ffffff;--fg:#5c2e1e;--border:#f5c2ab;--btn:#ffffff;--btnHover:#ffe0d2;--accent:#e64a19;--onAccent:#ffffff}
+body.indigo{--bg:#eceffb;--panel:#d6dbf5;--panel2:#ffffff;--fg:#232a5c;--border:#b3bcee;--btn:#ffffff;--btnHover:#d6dbf5;--accent:#3949ab;--onAccent:#ffffff}
+body.mono{--bg:#f4f4f4;--panel:#e4e4e4;--panel2:#ffffff;--fg:#1a1a1a;--border:#cfcfcf;--btn:#ffffff;--btnHover:#e4e4e4;--accent:#212121;--onAccent:#ffffff}
+body{margin:0;font:13px system-ui;background:var(--bg);color:var(--fg);min-height:100vh}
+main{max-width:760px;margin:12vh auto 0;padding:0 16px;text-align:center}
+h1{font-size:30px;margin:0 0 18px;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;justify-content:center;gap:12px}.logo{width:52px;height:52px;flex:none}
+.addr{display:flex;gap:8px}
+.addr input{flex:1;min-width:0;font-size:15px;padding:13px 18px;border-radius:999px;box-shadow:0 4px 18px rgba(90,64,32,.14);border:1px solid var(--border);background:var(--panel2);color:var(--fg)}
+button{background:var(--btn);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-size:13px}
+button:hover{background:var(--btnHover)}
+#go{background:var(--accent);color:var(--onAccent);border:1px solid var(--accent);border-radius:999px;padding:0 26px;font-weight:600}
+#bookmarks button{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:600}
+#bookmarks button img{width:20px;height:20px}
+#bookmarks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+#hint{opacity:.7;font-size:12px;margin-top:26px;line-height:1.8}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;padding:6px 14px;background:var(--panel);border-top:1px solid var(--border);font-size:11.5px;opacity:.95}
+footer .ver{margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7793c"/><stop offset="1" stop-color="#2e7d4f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/><circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#e8c07a" stroke-width="4" transform="rotate(-24 32 32)"/><circle cx="52" cy="21" r="4.5" fill="#e8c07a"/></svg><span>OMA-Browser</span></h1>
+  <div class="addr">
+    <input id="q" list="suggest" placeholder="Search or type an address, then Enter" autofocus>
+    <datalist id="suggest"></datalist>
+    <button id="go">Go</button>
+  </div>
+  <div id="restore" hidden style="margin-top:20px">
+    <span id="restoreText"></span>
+    <button id="restoreBtn"></button>
+    <button id="restoreDismiss"></button>
+  </div>
+  <div id="bookmarks"></div>
+  <p id="hint"></p>
+</main>
+<footer><span class="ver">omabrowser-v37 · v0.37.0</span></footer>
+<script>
+'use strict';
+(function () {
+  const invoke = window.__TAURI__.core.invoke;
+  const $ = id => document.getElementById(id);
+  const lang = localStorage.getItem('bb-lang') || 'en';
+  let settings = {};
+  try { settings = JSON.parse(localStorage.getItem('bb-settings')) || {}; } catch (e) { /* ignore */ }
+  // Cafe caramel ('beige') default; stored dark/light kept.
+  document.body.className = ["beige", "dark", "light", "midnight", "forest", "lavender", "graphite", "sunset", "latte", "solar", "honey", "dawn", "mint", "ocean", "cherry", "grape", "mocha", "sky", "rose", "olive", "coral", "indigo", "mono"].includes(settings.theme) && settings.theme !== 'beige' ? settings.theme : '';
+  document.documentElement.lang = lang;
+  document.title = lang === 'ko' ? '새 탭' : 'New Tab';
+  $('q').placeholder = lang === 'ko'
+    ? '검색어 또는 주소 입력 후 Enter'
+    : 'Search or type an address, then Enter';
+  $('go').textContent = lang === 'ko' ? '열기' : 'Go';
+  $('hint').textContent = lang === 'ko'
+    ? 'Ctrl+T 새 탭 · Ctrl+W 탭 닫기 · Ctrl+Tab 다음 탭 · Ctrl+1~9 탭 이동 · Ctrl+L 주소창 · Ctrl+, 설정'
+    : 'Ctrl+T new tab · Ctrl+W close tab · Ctrl+Tab next tab · Ctrl+1-9 jump to tab · Ctrl+L address · Ctrl+, settings';
+
+  function ownLabel() {
+    try { return window.__TAURI__.webview.getCurrentWebview().label || ''; }
+    catch (e) { return ''; }
+  }
+  function go(input) {
+    const v = String(input || '').trim();
+    if (!v) return;
+    invoke('tab_navigate', { label: ownLabel(), input: v })
+      .catch(err => alert(String(err)));
+  }
+  // v16: autocomplete from history + bookmarks (native datalist).
+  (function fillSuggest() {
+    const seen = new Set();
+    const list = $('suggest');
+    const add = (url, label) => {
+      if (!url || seen.has(url)) return;
+      seen.add(url);
+      const o = document.createElement('option');
+      o.value = url;
+      if (label) o.label = label;
+      list.appendChild(o);
+    };
+    try {
+      (JSON.parse(localStorage.getItem('bb-history')) || [])
+        .forEach(h => h && add(h.url, h.title || ''));
+    } catch (e) { /* ignore */ }
+    try {
+      (JSON.parse(localStorage.getItem('bb-bookmarks')) || [])
+        .forEach(b => b && add(b.url, b.name || ''));
+    } catch (e) { /* ignore */ }
+  })();
+  $('go').onclick = () => go($('q').value);
+  $('q').onkeydown = e => { if (e.key === 'Enter') go($('q').value); };
+
+  let bookmarks = [];
+  try { bookmarks = JSON.parse(localStorage.getItem('bb-bookmarks')) || []; } catch (e) { /* ignore */ }
+  bookmarks.slice(0, 24).forEach(b => {
+    if (!b || !b.url) return;
+    const btn = document.createElement('button');
+    try {
+      const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.src = 'https://' + new URL(b.url).hostname + '/favicon.ico';
+      img.onerror = () => img.remove();
+      btn.appendChild(img);
+    } catch (e) { /* no favicon */ }
+    btn.append(b.name || b.url);
+    btn.title = b.url;
+    btn.onclick = () => go(b.url);
+    $('bookmarks').appendChild(btn);
+  });
+
+  document.addEventListener('keydown', e => {
+    const mod = e.ctrlKey || e.metaKey;
+    const k = (e.key || '').toLowerCase();
+    if (mod && k === 't') { e.preventDefault(); invoke('tab_new').catch(() => {}); }
+    else if (mod && k === 'w') {
+      e.preventDefault();
+      invoke('tab_close', { label: ownLabel() }).catch(() => {});
+    } else if (mod && k === 'l') { e.preventDefault(); $('q').focus(); $('q').select(); }
+  });
+  // Last-session restore, offered here because the settings/start
+  // window (with the old banner) is hidden at launch. Only on the
+  // sole first tab, so Ctrl+T later does not nag again.
+  (async function () {
+    let session = null;
+    try { session = JSON.parse(localStorage.getItem('bb-session')); } catch (e) { /* ignore */ }
+    const saved = session && Array.isArray(session.tabs) && session.tabs.length
+      ? session.tabs.filter(t => t && t.url)
+      : (session && Array.isArray(session.urls)
+        ? session.urls.filter(Boolean).map(u => ({ url: u })) : []);
+    if (!saved.length) return;
+    let tabsNow = [];
+    try { tabsNow = await invoke('list_tabs'); } catch (e) { return; }
+    if (tabsNow.length > 1) return;
+    $('restoreText').textContent = lang === 'ko'
+      ? '지난번 탭 ' + saved.length + '개를 복원할까요? '
+      : 'Restore ' + saved.length + ' tab(s) from last time? ';
+    $('restoreBtn').textContent = lang === 'ko' ? '복원' : 'Restore';
+    $('restoreDismiss').textContent = lang === 'ko' ? '닫기' : 'Dismiss';
+    $('restore').hidden = false;
+    $('restoreDismiss').onclick = () => {
+      localStorage.removeItem('bb-session');
+      $('restore').hidden = true;
+    };
+    $('restoreBtn').onclick = async () => {
+      $('restore').hidden = true;
+      for (let i = 0; i < saved.length; i++) {
+        try {
+          if (i === 0) {
+            await invoke('tab_navigate', { label: ownLabel(), input: saved[i].url });
+            if (saved[i].pinned) {
+              await invoke('tab_set_pinned', { label: ownLabel(), pinned: true }).catch(() => {});
+            }
+          } else {
+            const label = await invoke('tab_open_url', { input: saved[i].url });
+            if (saved[i].pinned) {
+              await invoke('tab_set_pinned', { label, pinned: true }).catch(() => {});
+            }
+          }
+        } catch (e) { /* keep restoring the rest */ }
+      }
+    };
+  })();
+
+  $('q').focus();
+})();
+</script>
+</body>
+</html>

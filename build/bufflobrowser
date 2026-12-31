@@ -1,0 +1,175 @@
+#!/bin/sh
+# OMA-Browser v34 launcher (installed as /usr/bin/oma-browser and
+# /usr/bin/bufflobrowser inside the .deb).
+#
+# v31 failure this fixes (kept in v34): the build tool copies only this usr/bin
+# script to ~/.local/opt/bufflobrowser/bufflobrowser and runs it,
+# without dpkg-installing the .deb, so /opt/OMA-Browser/oma-browser
+# does not exist and the old one-line launcher died with
+# "exec: /opt/OMA-Browser/oma-browser: not found" (exit 127).
+# (Before v31 the script pointed at /opt/OMA-Browser/bufflobrowser,
+# which DID exist as an old copy -- that is why the old screen kept
+# appearing after every build.)
+#
+# So this launcher does not trust one fixed path. It searches every
+# place the real Electron binary can legitimately be, preferring a
+# copy whose app.asar matches this version, and if none is found it
+# extracts the .deb left in the build tree into
+# ~/.local/opt/OMA-Browser and runs that.
+VER="0.37.0"
+
+log() {
+  mkdir -p "$HOME/.local/state/oma-browser" 2>/dev/null
+  printf '%s v%s launcher: %s\n' "$(date '+%F %T' 2>/dev/null)" "$VER" "$*" \
+    >> "$HOME/.local/state/oma-browser/launcher.log" 2>/dev/null
+}
+
+# Resolve this script's real directory (following symlinks).
+SELF="$0"
+case "$SELF" in
+  */*) ;;
+  *) SELF="$(command -v -- "$SELF" 2>/dev/null || echo "$SELF")" ;;
+esac
+while [ -L "$SELF" ]; do
+  LINK="$(readlink "$SELF")"
+  case "$LINK" in
+    /*) SELF="$LINK" ;;
+    *) SELF="$(dirname "$SELF")/$LINK" ;;
+  esac
+done
+SELF_DIR="$(cd "$(dirname "$SELF")" 2>/dev/null && pwd -P)"
+SELF_ABS="$SELF_DIR/$(basename "$SELF")"
+
+# A candidate counts only if it is a real ELF binary, never another
+# copy of this shell script (usr/bin holds two of them side by side).
+is_elf() {
+  [ -f "$1" ] && [ -x "$1" ] || return 1
+  [ "$(head -c 3 "$1" 2>/dev/null)" = "$(printf '\177EL')" ]
+}
+version_match() {
+  [ -f "$(dirname "$1")/resources/app.asar" ] || return 1
+  grep -aqF "v$VER" "$(dirname "$1")/resources/app.asar" 2>/dev/null
+}
+
+BIN=""
+consider() { # $1 = path, $2 = match|any
+  [ -n "$BIN" ] && return 0
+  [ -n "$1" ] || return 0
+  [ "$1" = "$SELF_ABS" ] && return 0
+  is_elf "$1" || return 0
+  if [ "$2" = match ]; then version_match "$1" || return 0; fi
+  BIN="$1"
+}
+scan() { # $1 = match|any
+  consider "${OMA_BROWSER_BIN:-}" "$1"
+  consider "$SELF_DIR/oma-browser" "$1"
+  consider "$SELF_DIR/opt/OMA-Browser/oma-browser" "$1"
+  consider "$SELF_DIR/../OMA-Browser/oma-browser" "$1"
+  consider "$HOME/.local/opt/OMA-Browser/oma-browser" "$1"
+  consider "$HOME/.local/opt/bufflobrowser/oma-browser" "$1"
+  consider "/opt/OMA-Browser/oma-browser" "$1"
+  consider "$HOME/bin/build/omabrowser/omabrowser/dist/linux-unpacked/oma-browser" "$1"
+  for p in "$HOME"/bin/build/*/omabrowser/dist/linux-unpacked/oma-browser \
+           "$HOME"/bin/build/*/dist/linux-unpacked/oma-browser \
+           "$HOME"/.local/opt/*/oma-browser; do
+    consider "$p" "$1"
+  done
+}
+
+# Last resort: no installed copy of this version anywhere, but the
+# build tree still holds the .deb. Extract it to the per-user
+# install dir and run that, instead of dying with "not found".
+self_heal() {
+  deb=""
+  for p in "$HOME/bin/build/omabrowser/omabrowser/dist/OMA-Browser-${VER}_amd64.deb" \
+           "$HOME"/bin/build/*/omabrowser/dist/OMA-Browser-"${VER}"_amd64.deb \
+           "$HOME"/bin/build/*/dist/OMA-Browser-"${VER}"_amd64.deb \
+           "$SELF_DIR/OMA-Browser-${VER}_amd64.deb" \
+           "$HOME/Downloads/OMA-Browser-${VER}_amd64.deb" \
+           "$HOME/다운로드/OMA-Browser-${VER}_amd64.deb"; do
+    if [ -f "$p" ]; then deb="$p"; break; fi
+  done
+  [ -n "$deb" ] || return 1
+  command -v dpkg-deb >/dev/null 2>&1 || return 1
+  mkdir -p "$HOME/.cache" 2>/dev/null
+  tmp="$(mktemp -d "$HOME/.cache/oma-browser-extract.XXXXXX" 2>/dev/null || mktemp -d)" || return 1
+  if ! dpkg-deb -x "$deb" "$tmp" 2>/dev/null || [ ! -x "$tmp/opt/OMA-Browser/oma-browser" ]; then
+    rm -rf "$tmp"; return 1
+  fi
+  dest="$HOME/.local/opt/OMA-Browser"
+  mkdir -p "$HOME/.local/opt" || { rm -rf "$tmp"; return 1; }
+  rm -rf "$dest.new.$$"
+  cp -r "$tmp/opt/OMA-Browser" "$dest.new.$$" || { rm -rf "$tmp" "$dest.new.$$"; return 1; }
+  rm -rf "$dest"
+  mv "$dest.new.$$" "$dest"
+  rm -rf "$tmp"
+  chmod +x "$dest/oma-browser" 2>/dev/null
+  BIN="$dest/oma-browser"
+  log "self-heal: extracted $deb -> $BIN"
+  # Point the menu entries at the real binary too.
+  mkdir -p "$HOME/.local/share/applications" 2>/dev/null
+  for name in oma-browser bufflobrowser; do
+    cat > "$HOME/.local/share/applications/$name.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=OMA-Browser
+Comment=OMA-Browser v34
+Exec=$BIN --no-sandbox %U
+Icon=oma-browser
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+EOF
+  done
+  return 0
+}
+
+scan match
+if [ -z "$BIN" ]; then self_heal; fi
+if [ -z "$BIN" ]; then scan any; fi
+if [ -z "$BIN" ]; then
+  log "FAIL: no oma-browser binary found (self=$SELF_ABS)"
+  echo "OMA-Browser 실행 파일을 못 찾았어요 (v$VER)." >&2
+  echo "찾아본 곳: $SELF_DIR, ~/.local/opt/OMA-Browser, ~/.local/opt/bufflobrowser, /opt/OMA-Browser, ~/bin/build/*/dist" >&2
+  echo "먼저 ./build-deb.sh --install 로 설치해 주세요." >&2
+  exit 127
+fi
+# Canonicalise (candidates may contain ..).
+BIN="$(cd "$(dirname "$BIN")" 2>/dev/null && pwd -P)/$(basename "$BIN")"
+log "exec $BIN (self=$SELF_ABS)"
+
+# A still-running copy from a different path (old /opt copy etc.)
+# holds the single-instance lock; launching would only focus its
+# old window. End those, keep a same-binary instance untouched.
+if command -v pgrep >/dev/null 2>&1; then
+  stale=""
+  for pid in $(pgrep -x oma-browser 2>/dev/null) $(pgrep -x bufflobrowser 2>/dev/null); do
+    [ "$pid" = "$$" ] && continue
+    exe="$(readlink "/proc/$pid/exe" 2>/dev/null)" || continue
+    [ "$exe" = "$BIN" ] && continue
+    case "$exe" in */oma-browser|*/bufflobrowser) ;; *) continue ;; esac
+    stale="$stale $pid"
+    log "killing stale copy pid=$pid exe=$exe"
+    kill "$pid" 2>/dev/null
+  done
+  if [ -n "$stale" ]; then
+    i=0
+    while [ "$i" -lt 30 ]; do
+      alive=0
+      for pid in $stale; do kill -0 "$pid" 2>/dev/null && alive=1; done
+      [ "$alive" = 0 ] && break
+      sleep 0.1; i=$((i + 1))
+    done
+    for pid in $stale; do kill -9 "$pid" 2>/dev/null; done
+  fi
+fi
+
+# Per-user installs have no setuid chrome-sandbox, and distros that
+# restrict unprivileged user namespaces (Ubuntu AppArmor) then kill
+# Electron instantly with no window. Same fix the AppImage uses.
+extra=""
+case " $* " in
+  *" --no-sandbox "*) ;;
+  *) [ -u "$(dirname "$BIN")/chrome-sandbox" ] || extra="--no-sandbox" ;;
+esac
+exec "$BIN" $extra "$@"
